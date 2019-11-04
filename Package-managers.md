@@ -11,6 +11,6 @@
 ### Useful packages
 * devtoolset-8
 
-### Useful repos:
+### Useful repos
 * epel-release
 
