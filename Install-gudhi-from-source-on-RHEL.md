@@ -40,7 +40,8 @@ cd /path-to-gudhi/
 mkdir build
 cd build/
 cmake -DBOOST_ROOT=[BOOST_ROOT_DIR] -DPython_ADDITIONAL_VERSIONS=3 ..
-make installgcc --version
+cd python
+sudo make install
 ```
 
 Ref: https://gudhi.inria.fr/python/latest/installation.html#
