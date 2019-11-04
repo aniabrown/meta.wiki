@@ -3,6 +3,7 @@
 ### Add to sudoers
 
 `usermod -a -G wheel [username]`
+
 https://www.howtogeek.com/50787/add-a-user-to-a-group-or-second-group-on-linux/
 
 ### Allow ssh access
