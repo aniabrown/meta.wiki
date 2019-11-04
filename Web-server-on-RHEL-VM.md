@@ -3,7 +3,7 @@
 Add to sudoers
 
 * `usermod -a -G wheel [username]`
-Ref: https://www.howtogeek.com/50787/add-a-user-to-a-group-or-second-group-on-linux/
+https://www.howtogeek.com/50787/add-a-user-to-a-group-or-second-group-on-linux/
 
 Allow ssh access
 
@@ -23,10 +23,10 @@ Save iptable rules
 
 * `sudo service iptables save`
 
-Ref: https://github.com/Southampton-RSG/prosthetics/blob/master/docs/README_SERVER.md
+https://github.com/Southampton-RSG/prosthetics/blob/master/docs/README_SERVER.md
 
 # Software
 
 Python 3
 
-* Ref:
+* https://developers.redhat.com/blog/2018/08/13/install-python3-rhel/
