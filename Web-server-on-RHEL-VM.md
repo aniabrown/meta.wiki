@@ -1,7 +1,5 @@
 # Users
 
-## RHEL
-
 Add to sudoers
 
 * `usermod -a -G wheel [username]`
@@ -12,10 +10,9 @@ Allow ssh access
 * Check that `etc/ssh/sshd_config` -- PasswordAuthentication, PubkeyAuthentication are set to yes
 * Add `+:[username]:ALL` to
 `/etc/security/access.conf`
+* test with `ssh -vvv`
 
 # Network config
-
-## RHEL
 
 Allow access from within soton
 ```
@@ -27,3 +24,9 @@ Save iptable rules
 * `sudo service iptables save`
 
 Ref: https://github.com/Southampton-RSG/prosthetics/blob/master/docs/README_SERVER.md
+
+# Software
+
+Python 3
+
+* Ref:
