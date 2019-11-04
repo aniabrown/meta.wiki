@@ -1,16 +1,16 @@
 # yum
 
-See all components in collection
+### See all components in collection
 
 * `sudo yum list [collectionname]\*`
 
-See all repos
+### See all repos
 
 * `yum repolist`
 
-Useful packages
+### Useful packages
 * devtoolset-8
 
-Useful repos:
+### Useful repos:
 * epel-release
 
