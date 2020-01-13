@@ -5,6 +5,7 @@
 * See all components in collection: `sudo yum list [collectionname]\*`
 * Package info: `yum info [package]`
 * See all repos: `yum repolist`
+* See all packages: `rpm -qa`
 
 ### Useful packages
 * devtoolset-8
