@@ -1,12 +1,10 @@
 # yum
 
-### See all components in collection
+### Inspection
 
-* `sudo yum list [collectionname]\*`
-
-### See all repos
-
-* `yum repolist`
+* See all components in collection: `sudo yum list [collectionname]\*`
+* Package info: `yum info [package]`
+* See all repos: `yum repolist`
 
 ### Useful packages
 * devtoolset-8
