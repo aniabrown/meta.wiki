@@ -13,3 +13,6 @@
 ### Useful repos
 * epel-release
 
+### Security info
+* https://access.redhat.com/errata/#/ 
+* RHSA
