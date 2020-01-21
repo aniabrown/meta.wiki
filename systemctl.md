@@ -1,3 +1,3 @@
-##View output
+## View output
 
 systemctl status uwsgi.service -l
