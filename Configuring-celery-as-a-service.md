@@ -38,3 +38,27 @@ drwxrwxr--.  7 nginx nginx     73 Jan 27 16:30 staticfiles
 -rwxrwxr--.  1 root  root     176 Jan 27 16:30 uwsgi.ini
 drwxrwxr--.  6 root  root      93 Jan 27 16:30 venv
 ```
+
+
+celery seems to launch but can't access database:
+```
+drwxrwxr--.  9 nginx  nginx    113 Jan 27 16:30 data
+-rwxrwxr--.  1 nginx  nginx 172032 Jan 28 18:08 db.sqlite3
+drwxrwxr--.  2 celery root      23 Jan 27 16:30 deployment
+drwxrwxr--.  2 celery root     124 Jan 27 16:30 docs
+drwxrwxr--.  5 celery root     157 Jan 28 16:59 jtd
+drwxrwxr--.  2 nginx  nginx    134 Jan 28 16:12 logs
+drwxrwxr--. 14 celery root    4096 Jan 27 16:30 main
+-rwxrwxr--.  1 celery root     535 Jan 27 16:30 manage.py
+drwxrwxr--. 12 celery root     236 Jan 27 16:30 network
+drwxrwxr--.  2 celery root      33 Jan 27 16:30 nginx
+drwxrwxr--. 10 celery root     175 Jan 27 16:30 persistence
+drwxrwxr--.  2 celery root     258 Jan 27 16:30 plot_image
+drwxrwxr--. 10 celery root     175 Jan 27 16:30 pointcloud
+-rwxrwxr--.  1 celery root    3582 Jan 27 16:30 README.md
+-rwxrwxr--.  1 celery root    1244 Jan 27 16:30 requirements.txt
+drwxrwxr--. 10 celery root     175 Jan 27 16:30 scomplex
+drwxrwxr--.  7 celery nginx     73 Jan 27 16:30 staticfiles
+-rwxrwxr--.  1 celery root     176 Jan 27 16:30 uwsgi.ini
+drwxrwxr--.  6 celery root      93 Jan 27 16:30 venv
+```
