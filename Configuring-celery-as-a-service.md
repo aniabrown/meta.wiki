@@ -10,3 +10,7 @@ ModuleNotFoundError: No module named 'encodings'
 ```
 
 (does not work if venv is set to a group that root is part of)
+
+If python files aren't set to have root group, get error:
+
+no module jtd (or similar)
