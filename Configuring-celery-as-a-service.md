@@ -1,0 +1,1 @@
+sudo useradd -M --system -s /bin/bash celery
