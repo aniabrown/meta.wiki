@@ -199,7 +199,15 @@ CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
 CELERYD_LOG_LEVEL="DEBUG"
 ```
 
+In `/var/www/jtd_dev`
+```
+chown -R nginx:nginx db.sqlite3
+chown -R nginx:nginx logs
+chown -R nginx:webserver staticfiles
+```
+
 enable service: `sudo systemctl enable celery_prod`
+
 start service: `sudo systemctl start celery_prod`
 
 
