@@ -206,9 +206,34 @@ chown -R nginx:nginx logs
 chown -R nginx:webserver staticfiles
 ```
 
+Create `/etc/nginx/conf.d/jtd_dev.conf`
+```
+server{
+    listen 8000;
+    server_name _;
+
+    access_log /var/log/nginx/jtd_dev.access.log;
+    error_log /var/log/nginx/jtd_dev.error.log;
+
+    client_max_body_size 100M;
+
+    location /static/ {
+        alias /var/www/jtd_dev/staticfiles/;
+    }
+
+    location / {
+        include     uwsgi_params;
+        uwsgi_pass  unix:/run/uwsgi/jtd_dev.sock;
+    }
+}
+```
+
 enable service: `sudo systemctl enable celery_prod`
 
 start service: `sudo systemctl start celery_prod`
+
+## common
+
 
 
 
