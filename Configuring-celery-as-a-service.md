@@ -63,7 +63,7 @@ drwxrwxr--.  7 celery nginx     73 Jan 27 16:30 staticfiles
 drwxrwxr--.  6 celery root      93 Jan 27 16:30 venv
 ```
 
-Works:
+Works (with celery running as root)
 ```
 drwxrwxr--.  9 root  root         113 Jan 27 16:30 data                                       
 -rwxrwxr--.  1 nginx nginx     181248 Jan 29 12:32 db.sqlite3                                 
