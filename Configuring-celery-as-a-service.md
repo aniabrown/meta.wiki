@@ -62,3 +62,69 @@ drwxrwxr--.  7 celery nginx     73 Jan 27 16:30 staticfiles
 -rwxrwxr--.  1 celery root     176 Jan 27 16:30 uwsgi.ini
 drwxrwxr--.  6 celery root      93 Jan 27 16:30 venv
 ```
+
+Works:
+```
+drwxrwxr--.  9 root  root         113 Jan 27 16:30 data                                       
+-rwxrwxr--.  1 nginx nginx     181248 Jan 29 12:32 db.sqlite3                                 
+drwxrwxr--.  2 root  root          23 Jan 27 16:30 deployment                                 
+drwxrwxr--.  2 root  root         124 Jan 27 16:30 docs                                       
+drwxrwxr--.  5 root  root         181 Jan 29 12:31 jtd                                        
+drwxrwxr--.  2 nginx nginx        134 Jan 29 10:40 logs                                       
+drwxrwxr--. 14 root  root        4096 Jan 27 16:30 main                                       
+-rwxrwxr--.  1 root  root         535 Jan 27 16:30 manage.py                6,40          All
+drwxrwxr--. 12 root  root         236 Jan 27 16:30 network
+drwxrwxr--.  2 root  root          33 Jan 27 16:30 nginx
+drwxrwxr--. 10 root  root         175 Jan 27 16:30 persistence
+drwxrwxr--.  2 root  root         258 Jan 27 16:30 plot_image
+drwxrwxr--. 10 root  root         175 Jan 27 16:30 pointcloud
+-rwxrwxr--.  1 root  root        3582 Jan 27 16:30 README.md
+-rwxrwxr--.  1 root  root        1244 Jan 27 16:30 requirements.txt
+drwxrwxr--. 10 root  root         175 Jan 27 16:30 scomplex
+drwxrwxr--.  7 nginx webserver     73 Jan 27 16:30 staticfiles
+-rwxrwxr--.  1 root  root         176 Jan 27 16:30 uwsgi.ini
+drwxrwxr--.  6 root  root          93 Jan 27 16:30 venv
+```
+
+To get two celery services to run with the same rabbitmq service, need to create vhosts and set as broker in both the service script:
+```
+[Unit]
+Description=Celery Service
+After=network.target
+
+[Service]
+Type=forking
+EnvironmentFile=/etc/celery/conf.d/celery_prod
+WorkingDirectory=/var/www/jtd_prod
+ExecStartPre=/bin/bash -c 'mkdir -p /run/celery; chown celery:celery /run/celery'
+ExecStart=/bin/sh -c '${CELERY_BIN} multi start ${CELERYD_NODES} \
+  --broker=amqp://user:pwd@localhost/jtd_prod \
+  -A ${CELERY_APP} --pidfile=${CELERYD_PID_FILE} \
+  --logfile=${CELERYD_LOG_FILE} --loglevel=${CELERYD_LOG_LEVEL} ${CELERYD_OPTS}'
+ExecStop=/bin/sh -c '${CELERY_BIN} multi stopwait ${CELERYD_NODES} \
+  --pidfile=${CELERYD_PID_FILE}'
+ExecReload=/bin/sh -c '${CELERY_BIN} multi restart ${CELERYD_NODES} \
+  --broker=amqp://user:pwd@localhost/jtd_prod \
+  -A ${CELERY_APP} --pidfile=${CELERYD_PID_FILE} \
+  --logfile=${CELERYD_LOG_FILE} --loglevel=${CELERYD_LOG_LEVEL} ${CELERYD_OPTS}'
+
+[Install]
+WantedBy=multi-user.target
+```
+
+and in project/settings.py:
+```
+
+Set up vhost using:
+```
+$ sudo rabbitmqctl add_user myuser mypassword
+
+$ sudo rabbitmqctl add_vhost myvhost
+
+$ sudo rabbitmqctl set_user_tags myuser mytag
+
+$ sudo rabbitmqctl set_permissions -p myvhost myuser ".*" ".*" ".*"
+
+```
+CELERY_BROKER_URL='amqp://user:pwd@localhost:5672/jtd_prod'
+```
