@@ -114,6 +114,8 @@ WantedBy=multi-user.target
 
 and in project/settings.py:
 ```
+CELERY_BROKER_URL='amqp://user:pwd@localhost:5672/jtd_prod'
+```
 
 Set up vhost using:
 ```
@@ -125,6 +127,4 @@ $ sudo rabbitmqctl set_user_tags myuser mytag
 
 $ sudo rabbitmqctl set_permissions -p myvhost myuser ".*" ".*" ".*"
 
-```
-CELERY_BROKER_URL='amqp://user:pwd@localhost:5672/jtd_prod'
 ```
