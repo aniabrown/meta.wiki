@@ -234,6 +234,13 @@ start service: `sudo systemctl start celery_prod`
 
 ## common
 
+## restart
 
+Dev:
+
+```
+sudo uwsgi --reload /run/uwsgi/jtd_dev.pid
+sudo systemctl restart celery_dev
+```
 
 
