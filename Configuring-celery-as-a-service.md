@@ -243,4 +243,14 @@ sudo uwsgi --reload /run/uwsgi/jtd_dev.pid
 sudo systemctl restart celery_dev
 ```
 
+## Permissions on created files
+From `jtd_dev`
 
+```
+sudo chmod g+s logs
+```
+
+May also need
+```
+sudo chmod g+s data
+``` 
