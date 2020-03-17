@@ -12,3 +12,8 @@
 ## Ask for sudo password
 
 `ansible-playbook playbook.yml -i inventory.ini --ask-become-pass`
+
+## Install ansible
+
+Ubuntu:
+`sudo apt install ansible`
