@@ -1,0 +1,1 @@
+Stage all files that have been modified or deleted (without adding any new files): `git add -u`
