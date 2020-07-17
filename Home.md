@@ -1,1 +1,4 @@
-Welcome to the meta wiki!
+Contents
+
+Text editors
+* [Vim](vim)
