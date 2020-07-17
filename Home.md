@@ -9,4 +9,4 @@ Deployment
 * [Ansible](Ansible)
 
 Batch systems
-* [Bash](Bash useful commands)
+* [Bash](Bash-useful-commands)
