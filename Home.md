@@ -2,7 +2,7 @@ Contents
 
 Text editors
 * [Vim](vim)
-* [Latex](Latex useful commands)
+* [Latex]("Latex useful commands")
 
 Deployment
 * [Cmake](cmake)
